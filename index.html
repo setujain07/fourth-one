@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Delhi NCR Water Intelligence Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/white.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-sankey"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+body {
+  background: linear-gradient(to bottom, #0E5E55, #163D3A);
+}
+
+.reveal {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2 {
+  color: #1565C0;
+}
+
+.card {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+.orange { color: #F57C00; font-weight: bold; }
+.blue { color: #4FC3F7; font-weight: bold; }
+
+button {
+  background: #F57C00;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#map {
+  height: 400px;
+  margin-top: 20px;
+  border-radius: 15px;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- Slide 1 -->
+<section>
+<h1>Delhi NCR Water Intelligence Platform</h1>
+<h3 style="color:#4FC3F7;">Corporate-Enabled Urban Water Resilience Model</h3>
+<button onclick="toggleLanguage()">Toggle Hindi / English</button>
+</section>
+
+<!-- Slide 2 -->
+<section>
+<div class="card">
+<h2>Supply vs Demand Gap</h2>
+<p>Supply: <span class="blue">1000 MGD</span></p>
+<p>Demand: <span class="orange">1250 MGD</span></p>
+<p>Deficit: <span class="orange">250 MGD</span></p>
+<canvas id="supplyChart"></canvas>
+</div>
+</section>
+
+<!-- Slide 3 -->
+<section>
+<div class="card">
+<h2>Groundwater Depletion Trend</h2>
+<canvas id="gwChart"></canvas>
+</div>
+</section>
+
+<!-- Slide 4 -->
+<section>
+<div class="card">
+<h2>Water Flow System Breakdown</h2>
+<canvas id="sankeyChart"></canvas>
+</div>
+</section>
+
+<!-- Slide 5 -->
+<section>
+<div class="card">
+<h2>Groundwater Stress Map (Illustrative)</h2>
+<div id="map"></div>
+</div>
+</section>
+
+<!-- Slide 6 -->
+<section>
+<div class="card">
+<h2>Impact ROI Calculator</h2>
+<p>Number of Rainwater Harvesting Systems:</p>
+<input type="number" id="systems" value="1000">
+<button onclick="calculateImpact()">Calculate Impact</button>
+<p id="result"></p>
+</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script>
+Reveal.initialize({ hash:true, transition:'slide' });
+
+// Bar Chart
+new Chart(document.getElementById('supplyChart'), {
+type:'bar',
+data:{
+labels:['Supply','Demand'],
+datasets:[{
+data:[1000,1250],
+backgroundColor:['#4FC3F7','#F57C00']
+}]
+}
+});
+
+// Line Chart
+new Chart(document.getElementById('gwChart'), {
+type:'line',
+data:{
+labels:['2005','2010','2015','2020','2025'],
+datasets:[{
+label:'Depth (m)',
+data:[18,22,29,34,38],
+borderColor:'#F57C00',
+fill:false
+}]
+}
+});
+
+// Sankey Diagram
+new Chart(document.getElementById('sankeyChart'), {
+type:'sankey',
+data:{
+datasets:[{
+data:[
+{from:'Surface Water',to:'Treatment',flow:700},
+{from:'Groundwater',to:'Treatment',flow:300},
+{from:'Treatment',to:'Distribution',flow:900},
+{from:'Distribution',to:'Leakage',flow:100},
+{from:'Distribution',to:'Consumers',flow:800}
+],
+colorFrom:'#4FC3F7',
+colorTo:'#F57C00'
+}]
+}
+});
+
+// Leaflet Map
+var map = L.map('map').setView([28.6139,77.2090],10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+L.circle([28.5,77.2],{
+color:'#F57C00',
+radius:8000
+}).addTo(map).bindPopup("High Groundwater Stress Zone");
+
+// ROI Calculator
+function calculateImpact(){
+let systems = document.getElementById('systems').value;
+let recharge = systems * 50; 
+let tankerReduction = systems * 0.02;
+document.getElementById('result').innerHTML =
+"Estimated Annual Recharge: <b>" + recharge + " cubic meters</b><br>" +
+"Estimated Tanker Reduction: <b>" + tankerReduction.toFixed(1) + "%</b>";
+}
+
+// Language Toggle
+function toggleLanguage(){
+alert("Hindi version can be fully implemented with translated content dataset.");
+}
+</script>
+
+</body>
+</html>
